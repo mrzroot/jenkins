@@ -96,7 +96,7 @@ html[dir=rtl] .jk{box-shadow:-12px 12px 0 rgba(127,224,255,.18)}
 .jk .body{display:grid;grid-template-columns:210px 1fr}
 .jk .body>*{min-width:0}
 .jk .side{border-inline-end:1px solid #d5dde6;padding:14px;font-size:13px;background:#eef3f9}
-.jk .side h4{margin:0 0 8px;font:700 12px var(--sans);color:#5b6b7d;text-transform:uppercase;letter-spacing:.05em}
+.jk .side h3{margin:0 0 8px;font:700 12px var(--sans);color:#5b6b7d;text-transform:uppercase;letter-spacing:.05em}
 .jk .side label{display:block;margin:8px 0 3px;font:600 12px var(--mono);color:#3b4a5b}
 .jk .side input{width:100%;font:600 15px var(--mono);padding:6px 8px;border:1px solid #b8c4d2;border-radius:4px;background:#fff;color:#1d2733}
 .jk .hist{list-style:none;margin:6px 0 0;padding:0;font:12px var(--mono)}
@@ -178,7 +178,7 @@ footer{border-top:2px solid var(--line);padding:24px 0;font:13px var(--mono);col
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 footer a{color:var(--mut)}
 @media (max-width:980px){.hero .wrap,.anat{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-inline-end:0}.st:nth-child(-n+2){border-bottom:2px solid var(--line)}}
-@media (max-width:700px){.jk .body{grid-template-columns:minmax(0,1fr)}.jk .side{border-inline-end:0;border-bottom:1px solid #d5dde6;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.jk .side h4,.jk .side .hw{grid-column:1/-1}}
+@media (max-width:700px){.jk .body{grid-template-columns:minmax(0,1fr)}.jk .side{border-inline-end:0;border-bottom:1px solid #d5dde6;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.jk .side h3,.jk .side .hw{grid-column:1/-1}}
 @media (max-width:640px){.top nav a.h,.gh,.brand small{display:none}.hero{padding:44px 0}section{padding:64px 0}.steps{grid-template-columns:minmax(0,1fr)}.st{border-inline-end:0!important;border-bottom:2px solid var(--line)}.st:last-child{border-bottom:0}.con{font-size:11px;height:220px}.tb{font-size:10px}.draw{padding:16px}.tb{margin:0 -16px -16px}}
 @media (prefers-reduced-motion:reduce){.flow,.sv td.run{animation:none}}
 </style>
@@ -215,7 +215,7 @@ html[data-theme] .jk .seg button[aria-pressed=true],html[data-theme] .jk .run{ba
 html[data-theme=dark] .jk{background:#0e1428;color:#dfe5f3}
 html[data-theme=dark] .jk .hd{background:#060a17}
 html[data-theme=dark] .jk .side{background:#121a33;border-color:#2a3560}
-html[data-theme=dark] .jk .side h4,html[data-theme=dark] .jk .hist small,html[data-theme=dark] .sv .avg td{color:#a3acc8}
+html[data-theme=dark] .jk .side h3,html[data-theme=dark] .jk .hist small,html[data-theme=dark] .sv .avg td{color:#a3acc8}
 html[data-theme=dark] .jk .side label{color:#c9d0e6}
 html[data-theme=dark] .jk .side input{background:#070b1a;border-color:#2a3560;color:#eceff7}
 html[data-theme=dark] .jk .hist li{border-color:#1c2645}
@@ -288,13 +288,13 @@ html[data-theme=light] .jk .seg button[aria-pressed=true]{color:#fff}
       <span class="sp"><span class="seg" role="group" aria-label="File"><button type="button" data-f="0" aria-pressed="true">Jenkinsfile</button><button type="button" data-f="1" aria-pressed="false">jenkinsfile123</button></span><button class="run" type="button" id="run">▶ Build Now</button></span></div>
     <div class="body">
       <div class="side">
-        <h4>Parameters (demo)</h4>
+        <h3>Parameters (demo)</h3>
         <div><label for="n1">number1</label><input id="n1" type="number" value="5"></div>
         <div><label for="n2">number2</label><input id="n2" type="number" value="3"></div>
-        <div class="hw"><h4 style="margin-top:14px">Build History</h4><ul class="hist" id="hist"></ul></div>
+        <div class="hw"><h3 style="margin-top:14px">Build History</h3><ul class="hist" id="hist"></ul></div>
       </div>
       <div class="main">
-        <div class="sv" tabindex="0"><table><thead><tr><th></th><th>Addition</th><th>Division</th><th>Final Result</th></tr></thead>
+        <div class="sv" tabindex="0"><table><thead><tr><td></td><th>Addition</th><th>Division</th><th>Final Result</th></tr></thead>
           <tbody id="sv"><tr class="avg"><td>Average stage times:</td><td>212ms</td><td>148ms</td><td>96ms</td></tr></tbody></table></div>
         <div class="poll" id="poll">⏱ <span>triggers { pollSCM '<b>*/2 * * * *</b>' }</span><span>· next poll in <b id="cd">--:--</b></span><span>· “Started by an SCM change”</span></div>
         <div class="con" id="con" aria-live="polite"></div>
@@ -325,7 +325,7 @@ html[data-theme=light] .jk .seg button[aria-pressed=true]{color:#fff}
 <section style="padding-top:0"><div class="wrap">
   <div class="sh"><span class="no">03</span><span class="ttl"><span lang="en">Bill of materials</span><span lang="fa">فهرست قطعات</span></span></div>
   <h2><span lang="en">Two files, one difference.</span><span lang="fa">دو فایل، یک تفاوت.</span></h2>
-  <div class="cmpw"><table class="cmp"><thead><tr><th></th><th>Jenkinsfile</th><th>jenkinsfile123</th></tr></thead><tbody>
+  <div class="cmpw" tabindex="0"><table class="cmp"><thead><tr><td></td><th>Jenkinsfile</th><th>jenkinsfile123</th></tr></thead><tbody>
     <tr><td><span lang="en">Starts on</span><span lang="fa">شروع با</span></td><td><span lang="en">Manual “Build Now” (or a webhook you add)</span><span lang="fa">«Build Now» دستی (یا وب‌هوکی که اضافه کنید)</span></td><td><code>pollSCM '*/2 * * * *'</code> <span lang="en">+ manual</span><span lang="fa">+ دستی</span></td></tr>
     <tr><td><span lang="en">Values passed via</span><span lang="fa">انتقال مقدار با</span></td><td><code>env.SUM</code> → <code>env.R</code></td><td><code>env.TOTAL_SUM</code> → <code>env.RESULT</code></td></tr>
     <tr><td><span lang="en">Stages</span><span lang="fa">مراحل</span></td><td colspan="2">Addition → Division → Final Result</td></tr>
